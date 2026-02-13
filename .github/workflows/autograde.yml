@@ -1,0 +1,16 @@
+name: Autograde Round Robin
+
+on: [push]
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Give permission
+        run: chmod +x grade.sh
+
+      - name: Run autograder
+        run: ./grade.sh
